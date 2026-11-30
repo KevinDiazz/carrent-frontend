@@ -5,7 +5,7 @@
 
 @media (max-width: 767px) {
   .search-form {
-    background-image: url('/images/fondo-login.jpg');
+    background-image: url('/images/fondo-login.webp');
     background-size: cover;
     background-position: center;
   }
