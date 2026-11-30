@@ -1,12 +1,25 @@
 /// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
 /**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
+ * Carga las variables de .env (E2E_EMAIL, E2E_PASSWORD) en process.env.
+ * Usa la API nativa de Node (>= 20.12), sin necesidad de dotenv.
+ * Si el archivo no existe (p. ej. en CI), se usan las variables del entorno.
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+const envFile = path.resolve(__dirname, '.env');
+if (fs.existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
+
+/**
+ * Tests que necesitan sesión iniciada: solo se ejecutan en el proyecto
+ * 'authenticated'. Cada uno hace login por API usando el `test` de
+ * e2e/fixtures.ts (no se reutiliza storageState porque el backend rota
+ * el refresh_token).
+ */
+const AUTH_TESTS = [/reservation\.spec\.ts/, /my-reservations\.spec\.ts/];
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -37,6 +50,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: AUTH_TESTS,
       use: {
         ...devices['Desktop Chrome'],
       },
@@ -44,19 +58,20 @@ export default defineConfig({
 
     {
       name: 'authenticated',
+      testMatch: AUTH_TESTS,
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/user.json',
       },
-      dependencies: ['setup'],
     },
     {
       name: 'firefox',
+      testIgnore: AUTH_TESTS,
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testIgnore: AUTH_TESTS,
       use: { ...devices['Desktop Safari'] },
     },
     {

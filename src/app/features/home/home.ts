@@ -44,7 +44,7 @@ export class Home {
   featuredCars: CarCardData[] = [
     {
       name: 'Toyota Yaris',
-      image: '/images/toyota-yaris.png',
+      image: '/images/toyota-yaris.webp',
       category: 'Compacto',
       fuelTypes: ['Gasolina', 'Híbrido', 'Eléctrico'],
       transmissions: ['Manual', 'Automático'],
@@ -54,7 +54,7 @@ export class Home {
 
     {
       name: 'SEAT Ibiza',
-      image: '/images/seat-ibiza.png',
+      image: '/images/seat-ibiza.webp',
       category: 'Compacto',
       fuelTypes: ['Gasolina', 'Híbrido', 'Eléctrico'],
       transmissions: ['Manual', 'Automático'],
@@ -64,7 +64,7 @@ export class Home {
 
     {
       name: 'Dacia Duster',
-      image: '/images/dacia-duster.png',
+      image: '/images/dacia-duster.webp',
       category: 'SUV',
       fuelTypes: ['Gasolina', 'Híbrido', 'Eléctrico'],
       transmissions: ['Manual', 'Automático'],
