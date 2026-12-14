@@ -22,6 +22,12 @@ if (fs.existsSync(envFile)) {
 const AUTH_TESTS = [/reservation\.spec\.ts/, /my-reservations\.spec\.ts/];
 
 /**
+ * Tests de API (sin navegador): solo se ejecutan en el proyecto 'api',
+ * que apunta directamente al backend de Spring Boot.
+ */
+const API_TESTS = [/api\.spec\.ts/];
+
+/**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
@@ -50,7 +56,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: AUTH_TESTS,
+      testIgnore: [...AUTH_TESTS, ...API_TESTS],
       use: {
         ...devices['Desktop Chrome'],
       },
@@ -65,14 +71,21 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      testIgnore: AUTH_TESTS,
+      testIgnore: [...AUTH_TESTS, ...API_TESTS],
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
-      testIgnore: AUTH_TESTS,
+      testIgnore: [...AUTH_TESTS, ...API_TESTS],
       use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'api',
+      testMatch: API_TESTS,
+      use: {
+        baseURL: process.env.E2E_API_URL ?? 'http://localhost:8080',
+      },
     },
     {
       name: 'setup',
